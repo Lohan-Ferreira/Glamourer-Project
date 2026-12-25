@@ -26,7 +26,7 @@ public class TransformationMenu extends ItemCombinerMenu {
     }
 
     public TransformationMenu(int syncId, Inventory inventory, ContainerLevelAccess access) {
-        super(ModMenus.TRANSFORMATION_TABLE, syncId, inventory, access);
+        super(ModMenus.TRANSFORMATION_TABLE.get(), syncId, inventory, access);
     }
 
     @Override
@@ -40,7 +40,7 @@ public class TransformationMenu extends ItemCombinerMenu {
 
     @Override
     protected boolean isValidBlock(BlockState state) {
-        return state.is(ModBlocks.TRANSFORMATION_TABLE);
+        return state.is(ModBlocks.TRANSFORMATION_TABLE.get());
     }
 
     @Override

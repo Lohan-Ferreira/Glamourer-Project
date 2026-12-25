@@ -1,66 +1,69 @@
 package nax.glamourer.transformation;
 
 import nax.glamourer.Glamourer;
-import nax.glamourer.ModItems;
 import nax.glamourer.paint.PaintressBlock;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModBlocks {
-    public static final Block TRANSFORMATION_TABLE = Registry.register(
-            BuiltInRegistries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(Glamourer.MOD_ID, "transformation_table"),
-            new TransformationTableBlock(
+    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Glamourer.MOD_ID);
+    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Glamourer.MOD_ID);
+
+    public static final DeferredBlock<TransformationTableBlock> TRANSFORMATION_TABLE =
+            BLOCKS.registerBlock(
+                    "transformation_table",
+                    TransformationTableBlock::new,
                     BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_PURPLE)
                             .instrument(NoteBlockInstrument.BASEDRUM)
                             .requiresCorrectToolForDrops()
                             .strength(3.5F)
                             .sound(SoundType.STONE)
-            )
-    );
+            );
 
-    public static final Item TRANSFORMATION_TABLE_ITEM = ModItems.register(
-            new BlockItem(TRANSFORMATION_TABLE, new Item.Properties()),
-            "transformation_table"
-    );
+    public static final DeferredItem<BlockItem> TRANSFORMATION_TABLE_ITEM =
+            ITEMS.register("transformation_table",
+                    () -> new BlockItem(TRANSFORMATION_TABLE.get(), new Item.Properties()));
 
-    public static final Block PAINTRESS = Registry.register(
-            BuiltInRegistries.BLOCK,
-            ResourceLocation.fromNamespaceAndPath(Glamourer.MOD_ID, "paintress"),
-            new PaintressBlock(
+    public static final DeferredBlock<PaintressBlock> PAINTRESS =
+            BLOCKS.registerBlock(
+                    "paintress",
+                    PaintressBlock::new,
                     BlockBehaviour.Properties.of()
                             .mapColor(MapColor.COLOR_CYAN)
                             .instrument(NoteBlockInstrument.BASEDRUM)
                             .requiresCorrectToolForDrops()
                             .strength(3.5F)
                             .sound(SoundType.STONE)
-            )
-    );
+            );
 
-    public static final Item PAINTRESS_ITEM = ModItems.register(
-            new BlockItem(PAINTRESS, new Item.Properties()),
-            "paintress"
-    );
+    public static final DeferredItem<BlockItem> PAINTRESS_ITEM =
+            ITEMS.register("paintress",
+                    () -> new BlockItem(PAINTRESS.get(), new Item.Properties()));
 
     private ModBlocks() {
     }
 
-    public static void initialize() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
-                .register(entries -> {
-                    entries.accept(TRANSFORMATION_TABLE_ITEM);
-                    entries.accept(PAINTRESS_ITEM);
-                });
+    public static void register(IEventBus modEventBus) {
+        BLOCKS.register(modEventBus);
+        ITEMS.register(modEventBus);
+        modEventBus.addListener((BuildCreativeModeTabContentsEvent event) -> addCreative(event));
+    }
+
+    private static void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(TRANSFORMATION_TABLE_ITEM.get());
+            event.accept(PAINTRESS_ITEM.get());
+        }
     }
 }

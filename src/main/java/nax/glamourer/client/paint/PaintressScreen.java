@@ -9,9 +9,6 @@ import nax.glamourer.paint.PaintLogic;
 import nax.glamourer.paint.PaintOp;
 import nax.glamourer.paint.PaintressMenu;
 import nax.glamourer.transformation.AppearanceLogic;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -21,9 +18,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
-@Environment(EnvType.CLIENT)
 public class PaintressScreen extends AbstractContainerScreen<PaintressMenu> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
             Glamourer.MOD_ID, "textures/gui/container/paintress.png"
@@ -326,7 +323,7 @@ public class PaintressScreen extends AbstractContainerScreen<PaintressMenu> {
     }
 
     private void sendEdit(int action, int fromColor, int toColor, boolean similar) {
-        ClientPlayNetworking.send(new PaintEditPayload(
+        PacketDistributor.sendToServer(new PaintEditPayload(
                 this.menu.containerId,
                 action,
                 fromColor & PaintOp.MAX_COLOR,

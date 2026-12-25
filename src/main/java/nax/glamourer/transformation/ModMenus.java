@@ -2,29 +2,29 @@ package nax.glamourer.transformation;
 
 import nax.glamourer.Glamourer;
 import nax.glamourer.paint.PaintressMenu;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModMenus {
-    public static final MenuType<TransformationMenu> TRANSFORMATION_TABLE = Registry.register(
-            BuiltInRegistries.MENU,
-            ResourceLocation.fromNamespaceAndPath(Glamourer.MOD_ID, "transformation_table"),
-            new MenuType<>(TransformationMenu::new, FeatureFlags.VANILLA_SET)
-    );
+    private static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, Glamourer.MOD_ID);
 
-    public static final MenuType<PaintressMenu> PAINTRESS = Registry.register(
-            BuiltInRegistries.MENU,
-            ResourceLocation.fromNamespaceAndPath(Glamourer.MOD_ID, "paintress"),
-            new MenuType<>(PaintressMenu::new, FeatureFlags.VANILLA_SET)
-    );
+    public static final DeferredHolder<MenuType<?>, MenuType<TransformationMenu>> TRANSFORMATION_TABLE =
+            MENUS.register("transformation_table",
+                    () -> new MenuType<>(TransformationMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<PaintressMenu>> PAINTRESS =
+            MENUS.register("paintress",
+                    () -> new MenuType<>(PaintressMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenus() {
     }
 
-    public static void initialize() {
-        // Loading this class registers the menu type.
+    public static void register(IEventBus modEventBus) {
+        MENUS.register(modEventBus);
     }
 }

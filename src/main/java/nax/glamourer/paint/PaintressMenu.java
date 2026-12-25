@@ -34,7 +34,7 @@ public class PaintressMenu extends ItemCombinerMenu {
     }
 
     public PaintressMenu(int syncId, Inventory inventory, ContainerLevelAccess access) {
-        super(ModMenus.PAINTRESS, syncId, inventory, access);
+        super(ModMenus.PAINTRESS.get(), syncId, inventory, access);
     }
 
     @Override
@@ -47,7 +47,7 @@ public class PaintressMenu extends ItemCombinerMenu {
 
     @Override
     protected boolean isValidBlock(BlockState state) {
-        return state.is(ModBlocks.PAINTRESS);
+        return state.is(ModBlocks.PAINTRESS.get());
     }
 
     @Override
@@ -93,9 +93,9 @@ public class PaintressMenu extends ItemCombinerMenu {
 
         ItemStack result = target.copyWithCount(1);
         if (this.pendingOps.isEmpty()) {
-            result.remove(ModComponents.PAINT);
+            result.remove(ModComponents.PAINT.get());
         } else {
-            result.set(ModComponents.PAINT, new PaintData(this.pendingOps));
+            result.set(ModComponents.PAINT.get(), new PaintData(this.pendingOps));
         }
         this.resultSlots.setItem(0, result);
     }

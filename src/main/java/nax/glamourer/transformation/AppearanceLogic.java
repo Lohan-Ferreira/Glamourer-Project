@@ -135,7 +135,7 @@ public final class AppearanceLogic {
             return ItemStack.EMPTY;
         }
 
-        ItemStack stored = stack.get(ModComponents.APPEARANCE);
+        ItemStack stored = stack.get(ModComponents.APPEARANCE.get());
         if (stored == null || stored.isEmpty() || getKind(stored) != kind) {
             return ItemStack.EMPTY;
         }
@@ -156,7 +156,7 @@ public final class AppearanceLogic {
             return null;
         }
 
-        PaintData paint = stack.get(ModComponents.PAINT);
+        PaintData paint = stack.get(ModComponents.PAINT.get());
         return paint == null || paint.isEmpty() ? null : paint;
     }
 
@@ -176,8 +176,8 @@ public final class AppearanceLogic {
 
     public static ItemStack withoutAppearance(ItemStack stack) {
         ItemStack result = stack.copy();
-        result.remove(ModComponents.APPEARANCE);
-        result.remove(ModComponents.PAINT);
+        result.remove(ModComponents.APPEARANCE.get());
+        result.remove(ModComponents.PAINT.get());
         return result;
     }
 
@@ -223,11 +223,11 @@ public final class AppearanceLogic {
         }
 
         ItemStack result = target.copyWithCount(1);
-        result.set(ModComponents.APPEARANCE, visual.copy());
+        result.set(ModComponents.APPEARANCE.get(), visual.copy());
         if (sourcePaint != null) {
-            result.set(ModComponents.PAINT, sourcePaint);
+            result.set(ModComponents.PAINT.get(), sourcePaint);
         } else {
-            result.remove(ModComponents.PAINT);
+            result.remove(ModComponents.PAINT.get());
         }
         return new Outcome(result, Status.APPLY, visual);
     }

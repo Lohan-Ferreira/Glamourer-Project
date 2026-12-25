@@ -5,8 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import java.util.List;
 import org.joml.Quaternionf;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.HumanoidModel;
@@ -42,7 +40,6 @@ import org.jetbrains.annotations.Nullable;
  * Client-only paint rendering: worn armor texture substitution, held tool rendering with
  * standalone recoloured textures, and the Paintress 3D preview.
  */
-@Environment(EnvType.CLIENT)
 public final class PaintRenderHelper {
     private static final ResourceLocation MANNEQUIN_TEXTURE = ResourceLocation.withDefaultNamespace(
             "textures/entity/player/wide/steve.png"

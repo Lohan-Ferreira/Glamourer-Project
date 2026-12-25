@@ -3,12 +3,9 @@ package nax.glamourer.client.render;
 import nax.glamourer.paint.PaintData;
 import nax.glamourer.transformation.AppearanceLogic;
 import nax.glamourer.transformation.ModComponents;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 
-@Environment(EnvType.CLIENT)
 public final class AppearanceRenderHelper {
     private AppearanceRenderHelper() {
     }
@@ -27,9 +24,9 @@ public final class AppearanceRenderHelper {
 
         ItemStack visual = stored.isEmpty() ? equipped.copy() : stored;
         if (paint != null) {
-            visual.set(ModComponents.PAINT, paint);
+            visual.set(ModComponents.PAINT.get(), paint);
         } else {
-            visual.remove(ModComponents.PAINT);
+            visual.remove(ModComponents.PAINT.get());
         }
         visual.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, equipped.hasFoil());
         return visual;
