@@ -135,8 +135,13 @@ public final class AppearanceLogic {
             return ItemStack.EMPTY;
         }
 
-        ItemStack stored = stack.get(ModComponents.APPEARANCE.get());
-        if (stored == null || stored.isEmpty() || getKind(stored) != kind) {
+        AppearanceData data = stack.get(ModComponents.APPEARANCE.get());
+        if (data == null) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack stored = data.toStack();
+        if (stored.isEmpty() || getKind(stored) != kind) {
             return ItemStack.EMPTY;
         }
 
@@ -223,7 +228,7 @@ public final class AppearanceLogic {
         }
 
         ItemStack result = target.copyWithCount(1);
-        result.set(ModComponents.APPEARANCE.get(), visual.copy());
+        result.set(ModComponents.APPEARANCE.get(), AppearanceData.fromStack(visual));
         if (sourcePaint != null) {
             result.set(ModComponents.PAINT.get(), sourcePaint);
         } else {
