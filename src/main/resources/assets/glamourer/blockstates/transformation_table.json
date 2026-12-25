@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "glamourer:block/transformation_table"
+    }
+  }
+}

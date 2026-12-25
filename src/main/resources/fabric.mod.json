@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "glamourer",
+  "version": "${version}",
+  "name": "Glamourer",
+  "description": "Adds the Transformation Table and Paintress for copying and recoloring armor and tool appearances.",
+  "license": "CC0-1.0",
+  "icon": "assets/glamourer/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "nax.glamourer.Glamourer"
+    ],
+    "client": [
+      "nax.glamourer.client.GlamourerClient"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "glamourer.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

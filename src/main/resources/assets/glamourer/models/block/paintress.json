@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "glamourer:block/paintress_top",
+    "bottom": "glamourer:block/paintress_bottom",
+    "side": "glamourer:block/paintress_side"
+  }
+}

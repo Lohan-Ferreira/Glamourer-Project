@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "glamourer:block/transformation_table_top",
+    "bottom": "glamourer:block/transformation_table_bottom",
+    "side": "glamourer:block/transformation_table_side"
+  }
+}
